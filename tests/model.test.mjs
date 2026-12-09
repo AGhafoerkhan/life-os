@@ -1,0 +1,5 @@
+import {test} from 'node:test';
+import assert from 'node:assert/strict';
+import {seed,weekBounds,weeklySessions,minutesFor,targetPercent} from '../src/lib/model.ts';
+test('seed matches 13 unique disciplines, seven rotation and one maintenance',()=>{assert.equal(seed.length,13);assert.equal(new Set(seed.map(d=>d.id)).size,13);assert.equal(seed.filter(d=>d.status==='Weekly Rotation').length,7);assert.equal(seed.filter(d=>d.status==='Maintenance').length,1);});
+test('week starts Monday in local time; future and previous sessions excluded',()=>{const now=new Date(2026,11,9,12);const {start,end}=weekBounds(now);assert.equal(start.getDay(),1);assert.equal(start.getHours(),0);assert.equal(end.getDay(),1);const s=(id,t,n)=>({id,disciplineId:'piano',startedAt:t.toISOString(),durationMinutes:n,notes:'',metrics:{}});const rows=weeklySessions([s('a',start,30),s('b',new Date(start.getTime()-1),20),s('c',new Date(now.getTime()+1),10),s('d',end,15)],now);assert.equal(rows.length,1);assert.equal(minutesFor(rows,'piano'),30);assert.equal(targetPercent(30,60),50);assert.equal(targetPercent(30,0),null);});
