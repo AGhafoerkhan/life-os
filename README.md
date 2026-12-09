@@ -4,7 +4,14 @@ Private, single-owner personal mastery tracker. Next.js App Router, TypeScript, 
 
 ## Start locally
 
-Requires Node.js 22+ (a supported LTS release is recommended) and npm. Extract the archive, open a terminal in `life-os`, and run:
+Requires Node.js 22+ (a supported LTS release is recommended) and npm. Clone the repository and enter the project directory:
+
+```sh
+git clone https://github.com/AGhafoerkhan/life-os.git
+cd life-os
+```
+
+Then run:
 
 ```sh
 npm install
@@ -28,16 +35,7 @@ The app stores user-owned documents at `users/{uid}/disciplines/{id}` and `users
 
 ## GitHub
 
-Create a new **private, empty** repository `life-os` in your GitHub account. Do not add a README or other files when creating it. In this directory:
-
-```sh
-git init
-git add .
-git commit -m "feat: initialize Life OS v0.1"
-git branch -M main
-git remote add origin https://github.com/YOUR_USERNAME/life-os.git
-git push -u origin main
-```
+The project is already hosted in [AGhafoerkhan/life-os](https://github.com/AGhafoerkhan/life-os). Keep practice records and local configuration out of Git. A private repository is recommended for personal use.
 
 Commit the `package-lock.json` produced by `npm install`. The included workflow runs logic tests, TypeScript checking, and a Next.js production build. It uses npm ci once a lockfile exists. It builds the local preview by default; it does not deploy to Firebase. `.env.local` is ignored. Never commit passwords or service account credentials.
 
@@ -70,6 +68,6 @@ The build outputs `out/`; firebase.json points Hosting to that directory. Ensure
 
 ## Verification status
 
-Two dependency-free model tests passed on Node 22.16.0. npm registry DNS was unavailable in the generation environment, so dependencies could not be installed and no actual Next.js build, browser test, Firebase integration test, or rules deployment was performed. Run the commands above before using real data. GitHub repository and Firebase project have not been created or connected.
+Two dependency-free model tests passed in the original generation environment. GitHub Actions subsequently reported a successful Validate run for commit `281b37c4d4076383b6bd7ee775d2eda9e798b2ba`. See the repository Actions tab for current build status. Browser testing, Firebase integration testing and deployment have not yet been verified. Configure Firebase and test owner-only access before using real data.
 
 Official references: https://nextjs.org/docs/app/getting-started/installation · https://firebase.google.com/docs/web/setup · https://firebase.google.com/docs/firestore/security/rules-conditions · https://firebase.google.com/docs/hosting
